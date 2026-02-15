@@ -1,0 +1,1681 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> مكتبة مؤسسة الفردوس  </title>
+
+    <!-- ✅ PDF.js (Stable) -->
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+    ></script>
+
+    <style>
+      :root {
+       --bg: #0b0820;
+  --bg2: #120a2f;
+  --card: rgba(255, 255, 255, 0.085);
+  --card2: rgba(255, 255, 255, 0.12);
+  --stroke: rgba(255, 255, 255, 0.14);
+  --text: #f6f3ff;
+  --muted: rgba(246, 243, 255, 0.72);
+
+  --p1: #6d4cff;
+  --p2: #22d3ee;
+  --p3: #ffcc66;
+
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  --r: 22px;
+  --container: min(1200px, calc(100% - 32px));
+
+  --sat: env(safe-area-inset-top);
+  --sar: env(safe-area-inset-right);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+      }
+      
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+       margin: 0;
+  font-family:
+    "Cairo",
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(
+      1000px 700px at 20% 0%,
+      color-mix(in srgb, var(--p1) 22%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 650px at 80% 18%,
+      color-mix(in srgb, var(--p2) 18%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      900px 650px at 50% 110%,
+      color-mix(in srgb, var(--p3) 14%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+      }
+
+      /* Topbar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(12px);
+        background: rgba(11, 15, 23, 0.72);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .topbar .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          rgba(214, 181, 110, 0.95),
+          rgba(255, 255, 255, 0.12)
+        );
+        box-shadow: 0 10px 30px var(--p1);
+        flex: 0 0 auto;
+      }
+      .brand h1 {
+        font-size: 15px;
+        margin: 0;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .brand p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .searchWrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 320px;
+      }
+      .search {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--p1);
+        border-radius: 999px;
+        padding: 10px 12px;
+      }
+      .search input {
+        width: 100%;
+        background: transparent;
+        border: 0;
+        outline: 0;
+        color: var(--text);
+        font-size: 13px;
+      }
+      .search .icon {
+        opacity: 0.85;
+        flex: 0 0 auto;
+      }
+      .clearBtn {
+        border: 0;
+        outline: 0;
+        color: var(--muted);
+        background: transparent;
+        cursor: pointer;
+        padding: 6px 10px;
+        border-radius: 999px;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      .clearBtn:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 26px auto 70px;
+        padding: 0 18px;
+      }
+
+      /* Hero */
+      .hero {
+        border: 1px solid var(--p1);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.02)
+        );
+        border-radius: 26px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background:
+          radial-gradient(
+            600px 220px at 10% 0%,
+            rgba(214, 181, 110, 0.18),
+            transparent 60%
+          ),
+          radial-gradient(
+            600px 220px at 90% 10%,
+            rgba(82, 155, 255, 0.12),
+            transparent 60%
+          );
+        pointer-events: none;
+        filter: blur(2px);
+      }
+      .hero-inner {
+        position: relative;
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .hero h2 {
+        margin: 0 0 6px 0;
+        font-size: 22px;
+      }
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 680px;
+      }
+      .chip-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .chip {
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 7px 10px;
+        border-radius: 999px;
+      }
+      .heroActions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      /* Small stats row */
+      .stats {
+        margin-top: 14px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .stats b {
+        color: var(--text);
+      }
+      .dividerDot {
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      /* Grid */
+      .grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 14px;
+      }
+      .card {
+        grid-column: span 4;
+        border-radius: var(--r);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.03)
+        );
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease,
+          background 0.25s ease;
+        transform: translateY(0);
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: var(--line);
+        background: linear-gradient(
+          180deg,
+          rgba(214, 181, 110, 0.08),
+          rgba(255, 255, 255, 0.03)
+        );
+      }
+      .cover {
+        height: 190px;
+        background: rgba(255, 255, 255, 0.04);
+        position: relative;
+        overflow: hidden;
+      }
+      .cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transform: scale(1.02);
+        filter: saturate(1.02) contrast(1.02);
+      }
+      .cover::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.05),
+          rgba(11, 15, 23, 0.85)
+        );
+      }
+      .body {
+        padding: 14px 14px 16px;
+      }
+      .title {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .meta {
+        margin-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .price {
+        color: var(--gold);
+        font-weight: 800;
+        letter-spacing: 0.2px;
+      }
+      .mini {
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          border-color 0.2s ease;
+        user-select: none;
+        text-decoration: none;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--line);
+        background: rgba(214, 181, 110, 0.08);
+      }
+      .btn.primary {
+        border-color: rgba(214, 181, 110, 0.35);
+        background: rgba(214, 181, 110, 0.1);
+      }
+
+      /* Empty state */
+      .empty {
+        margin-top: 18px;
+        border-radius: 22px;
+        border: 1px dashed rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 18px;
+        color: var(--muted);
+        display: none;
+      }
+      .empty h3 {
+        margin: 0 0 6px 0;
+        color: var(--text);
+        font-size: 16px;
+      }
+      .empty p {
+        margin: 0;
+        line-height: 1.8;
+      }
+
+      /* Views animation */
+      .view {
+        animation: fadeUp 0.5s ease both;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Details */
+      .details {
+        margin-top: 18px;
+        border-radius: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.02)
+        );
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .details-top {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+      }
+      .details-cover {
+        background: rgba(255, 255, 255, 0.04);
+        min-height: 380px;
+        position: relative;
+      }
+      .details-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .details-cover::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.18),
+          rgba(11, 15, 23, 0.92)
+        );
+      }
+      .details-info {
+        padding: 18px 18px 20px;
+      }
+      .details-info h3 {
+        margin: 0 0 6px 0;
+        font-size: 22px;
+      }
+      .byline {
+        color: var(--muted);
+        margin: 0 0 12px 0;
+        line-height: 1.7;
+      }
+      .kv {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 10px 0 14px;
+      }
+      .pill {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--muted);
+        padding: 8px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+      }
+      .desc {
+        line-height: 1.9;
+        margin: 0 0 14px 0;
+        opacity: 0.92;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      /* Highlight in search */
+      mark.hl {
+        background: rgba(214, 181, 110, 0.22);
+        color: var(--text);
+        padding: 0 2px;
+        border-radius: 6px;
+      }
+
+      /* Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 100;
+      }
+      .modal.open {
+        display: flex;
+        animation: modalFade 0.18s ease both;
+      }
+      @keyframes modalFade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .modal-panel {
+        width: min(980px, 100%);
+        height: min(86vh, 820px);
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(11, 15, 23, 0.9);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .modal-head {
+        padding: 12px 14px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        align-items: center;
+      }
+      .modal-head .left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .modal-title {
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 62vw;
+      }
+      .modal-body {
+        padding: 14px;
+        overflow: auto;
+      }
+
+      /* Canvas pages */
+      #pdfViewer {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        user-select: none;
+      }
+      .pageWrap {
+        position: relative;
+      }
+      canvas {
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.02);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        display: block;
+      }
+      .wm {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        opacity: 0.16;
+        transform: rotate(-18deg);
+        font-weight: 900;
+        letter-spacing: 0.4px;
+        color: rgba(214, 181, 110, 0.75);
+        text-align: center;
+        padding: 20px;
+        mix-blend-mode: screen;
+      }
+      .hint {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 10px 0 0;
+        white-space: pre-wrap;
+        line-height: 1.7;
+      }
+
+      /* Responsive */
+      @media (max-width: 980px) {
+        .card {
+          grid-column: span 6;
+        }
+        .details-top {
+          grid-template-columns: 1fr;
+        }
+        .details-cover {
+          min-height: 280px;
+        }
+        .searchWrap {
+          min-width: 260px;
+        }
+      }
+      @media (max-width: 700px) {
+        .topbar .wrap {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .searchWrap {
+          min-width: 0;
+        }
+      }
+      @media (max-width: 560px) {
+        .card {
+          grid-column: span 12;
+        }
+        .hero h2 {
+          font-size: 18px;
+        }
+        .heroActions {
+          width: 100%;
+        }
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+      /* ===== Fix Arabic PDF text flipping ===== */
+      #pdfViewer,
+      .pageWrap,
+      canvas {
+        direction: ltr !important;
+        transform: none !important;
+      }
+
+      /* ===== Mobile: Cards cleaner + background not over the card ===== */
+@media (max-width: 560px) {
+  /* خفّف الخلفية العامة عشان تبان أنضف */
+  body {
+    background:
+      radial-gradient(900px 600px at 20% -10%, rgba(214, 181, 110, 0.14), transparent 55%),
+      radial-gradient(800px 600px at 120% 0%, rgba(82, 155, 255, 0.10), transparent 55%),
+      linear-gradient(180deg, #070a10, #0b0f17);
+  }
+
+  /* Grid 1 عمود (شكل احترافي ومرتب) */
+  .grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* الكارد يبقى نظيف وواضح */
+  .card {
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    transform: none !important;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+  }
+
+  /* الصورة تبقى واضحة بدون طبقة سوداء تقيلة */
+  .cover {
+    height: 220px !important;
+    aspect-ratio: auto !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+  }
+  .cover img {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  /* أهم نقطة: شيل التظليل اللي كان بيخلي الخلفية "راكبة" فوق الكارد */
+  .cover::after {
+    opacity: 0.12 !important;   /* لو عايزها صفر خليها 0 */
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.0),
+      rgba(11, 15, 23, 0.40)
+    ) !important;
+  }
+
+  /* محتوى الكارد يبقى منفصل وحلو */
+  .body {
+    padding: 14px 14px 16px !important;
+    background: linear-gradient(
+      180deg,
+      rgba(11, 15, 23, 0.65),
+      rgba(11, 15, 23, 0.92)
+    ) !important;
+  }
+
+  .title {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+
+  .mini {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  /* زر التفاصيل يبقى أصغر وشيك بدل ما يملأ العرض */
+  .mini .btn {
+    width: auto !important;
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+  }
+
+  /* كبسولة المعاينة تبقى ثابتة يمين/شمال */
+  .mini .pill {
+    white-space: nowrap !important;
+  }
+
+  /* شريط البحث يبقى ثابت ومش ضخم */
+  .search {
+    padding: 10px 12px !important;
+  }
+}
+
+    
+/* ================= CART (Copied behavior from school.html) ================= */
+.cartBtn{
+  position:fixed; bottom:18px; left:18px;
+  z-index:999;
+  width:56px; height:56px;
+  border:none; border-radius:16px;
+  background:rgba(16,24,39,.92);
+  color:#fff; cursor:pointer;
+  box-shadow:0 18px 60px rgba(0,0,0,.35);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+}
+.cartBtn .cartCount{
+  position:absolute; top:-8px; right:-8px;
+  min-width:22px; height:22px; padding:0 6px;
+  border-radius:999px;
+  background:var(--gold);
+  color:#0b0820; font-weight:800; font-size:12px;
+  display:flex; align-items:center; justify-content:center;
+}
+.cartDrawer{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.45);
+  z-index:998;
+  display:none;
+}
+.cartDrawer[aria-hidden="false"]{ display:block; }
+.cartDrawer__panel{
+  position:absolute; top:0; left:0; height:100%; width:min(420px, 92vw);
+  background:rgba(15,15,24,.98);
+  border-right:1px solid rgba(214,181,110,.18);
+  box-shadow:0 30px 90px rgba(0,0,0,.5);
+  display:flex; flex-direction:column;
+}
+.cartDrawer__head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 14px;
+  border-bottom:1px solid rgba(214,181,110,.14);
+}
+.cartDrawer__items{ padding:12px; overflow:auto; flex:1; display:grid; gap:10px; }
+.cartEmpty{ padding:18px; text-align:center; border:1px dashed rgba(214,181,110,.25); border-radius:14px; }
+.cartItem{
+  display:grid; grid-template-columns:58px 1fr; gap:10px;
+  padding:10px; border-radius:14px;
+  border:1px solid rgba(214,181,110,.14);
+  background:rgba(255,255,255,.03);
+}
+.cartItem__img{ width:58px; height:58px; border-radius:12px; overflow:hidden; background:#0b0820; border:1px solid rgba(255,255,255,.08); }
+.cartItem__img img{ width:100%; height:100%; object-fit:cover; display:block; }
+.cartItem__top{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.cartItem__title{ margin:0; font-weight:800; font-size:13px; line-height:1.4; }
+.cartItem__remove{ background:transparent; border:none; color:rgba(255,255,255,.8); cursor:pointer; font-size:16px; }
+.cartItem__bottom{ margin-top:6px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.cartItem__price{ display:flex; gap:6px; align-items:baseline; }
+.qty{ display:flex; align-items:center; gap:8px; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:4px 8px; }
+.qty button{ width:26px; height:26px; border-radius:10px; border:none; cursor:pointer; background:rgba(255,255,255,.08); color:#fff; }
+.qty span{ min-width:18px; text-align:center; font-weight:800; }
+.cartDrawer__footer{
+  padding:12px 12px 16px;
+  border-top:1px solid rgba(214,181,110,.14);
+  display:grid; gap:10px;
+}
+.cartTotal{ display:flex; justify-content:space-between; align-items:center; font-weight:800; }
+.cartActions{ display:grid; gap:10px; }
+.cartActions .btn{ width:100%; }
+.iconBtn{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  color:#fff;
+  border-radius:12px;
+  padding:8px 10px;
+  cursor:pointer;
+}
+
+
+.modal.is-open{display:block !important;}
+</style>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <div class="brand">
+          
+          <div style="min-width: 0">
+            <h1> مكتبة مؤسسة الفردوس</h1>
+            <p>كتب وإصدارات مؤسسة الفردوس</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cart Floating Button (Books) -->
+    <button class="cartBtn" id="cartBtn" aria-label="سلة المشتريات">
+      🛒 <span class="cartCount" id="cartCount">0</span>
+    </button>
+
+    <!-- Cart Drawer (Books) (Inserted before scripts so it works) -->
+    <div class="cartDrawer" id="cartDrawer" aria-hidden="true">
+      <div class="cartDrawer__panel" role="dialog" aria-label="سلة المشتريات">
+        <header class="cartDrawer__head">
+          <strong>سلة المشتريات</strong>
+          <button class="iconBtn" id="closeCart" type="button" aria-label="إغلاق">✕</button>
+        </header>
+
+        <div class="cartDrawer__items" id="cartItems"></div>
+
+        <footer class="cartDrawer__footer">
+          <div class="cartTotal">
+            <span>الإجمالي</span>
+            <span><strong id="cartTotal">0</strong> جنيه</span>
+          </div>
+
+          <div class="cartActions">
+            <a class="btn primary" href="checkout.html" id="toCheckout" data-require-auth>✅ إتمام الطلب</a>
+            <button class="btn" id="sendWA" data-require-auth type="button">📲 إرسال الطلب واتساب</button>
+            <button class="btn" id="clearCart" type="button">🧹 تفريغ السلة</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+
+    <div class="searchWrap">
+          <div class="search" role="search">
+            <span class="icon">🔎</span>
+            <input
+              id="q"
+              type="text"
+              placeholder="ابحث بالعنوان / المؤلف / السعر…"
+              autocomplete="off"
+              inputmode="search"
+            />
+            <button class="clearBtn" id="clearBtn" type="button" title="مسح">
+              ✖
+            </button>
+          </div>
+        </div>
+
+    <main class="container">
+      <!-- HOME -->
+      <section id="homeView" class="view">
+        <div class="hero">
+          <div class="hero-inner">
+            <div>
+              <h2>اختار كتاب… وعاين جزء منه داخل الموقع</h2>
+              <p>
+                المعاينة بتتعرض كصور Canvas (من PDF.js) بدون أي زر تحميل. البحث
+                قوي وسريع ويدعم العربية.
+              </p>
+              
+
+              <div class="stats" id="stats">
+                <span>الكل: <b id="allCount">0</b></span>
+                <span class="dividerDot"></span>
+                <span>النتائج: <b id="resultCount">0</b></span>
+                <span class="dividerDot"></span>
+                
+              </div>
+            </div>
+
+            
+              <a href="index.html">
+                <div class="heroActions">
+              <button class="btn" type="button" onclick="location.hash = '#/'">
+                🏠 الرئيسية
+              </button>
+              </a>
+              
+            </div>
+          </div>
+        </div>
+
+        <div class="empty" id="emptyState">
+          <h3>لا توجد نتائج</h3>
+          <p>
+            جرّب تبحث بجزء من الاسم، أو اسم المؤلف، أو رقم السعر.<br />
+            مثال: <b>برمجة</b> — <b>أحمد</b> — <b>120</b>
+          </p>
+        </div>
+
+        <div id="grid" class="grid" aria-label="Books Grid"></div>
+      </section>
+
+      <!-- DETAILS -->
+      <section id="detailsView" class="view" style="display: none"></section>
+    </main>
+
+    <!-- Modal Reader -->
+    <div
+      id="readerModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="PDF Reader"
+    >
+      <div class="modal-panel">
+        <div class="modal-head">
+          <div class="left">
+            <button class="btn" id="closeReaderBtn" type="button">
+              ✖ إغلاق
+            </button>
+            <div class="modal-title" id="readerTitle">تصفح الكتاب</div>
+          </div>
+          <div class="hint" id="readerHint"></div>
+        </div>
+        <div class="modal-body">
+          <div id="pdfViewer"></div>
+          <p class="hint" id="debugBox"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* =====================[ IMPORTANT FOLDERS ]=====================
+        ضع ملفات المعاينة هنا (بجانب هذه الصفحة):
+          /books/book1-preview.pdf
+          /books/book2-preview.pdf
+        ضع الأغلفة هنا:
+          /assets/cover.jpg
+        الامتداد الصحيح: .pdf
+        افتح عبر Live Server (http://) وليس file:///
+      ================================================================= */
+
+      // ✅ كتب تجريبية (زوّد براحتك)
+      const BOOKS = [
+        {
+          id: "b1",
+          title: "أساسيات البرمجة الحديثة",
+          author: "أ. أحمد صالح",
+          price: 120,
+          cover: "assets/imge3.jpg",
+          blurb:
+            "كتاب عملي يشرح أساسيات التفكير البرمجي وبناء التطبيقات خطوة بخطوة.",
+          previewPdf: "project/books/book1-preview.pdf",
+          previewPages: 4,
+        },
+        {
+          id: "b2",
+          title: "إتحاف المسلمين بما جاء في الصبر والصابرين ",
+          author: "م.  احمد السيد علي",
+          price: 110,
+          cover: "assets/imge10.jpg",
+          blurb:
+            "دليل مبسط لبناء واجهات نظيفة ومسافات صحيحة وتجربة مستخدم ممتازة.",
+          previewPdf: "project/books/book1-preview.pdf",
+          previewPages: 3,
+        },
+        {
+          id: "b3",
+          title: "سنة أولى زواج ",
+          author: "د. أسامة عبدالرحمن  ",
+          price: 60,
+          cover: "assets/imge9.jpg",
+          blurb:
+            "      سلسلة التأهيل الأسري.",
+          previewPdf: "project/books/book1-preview.pdf",
+          previewPages: 3,
+        },
+      ];
+
+      /* =====================[ SETUP ]===================== */
+      const $ = (sel) => document.querySelector(sel);
+
+      const gridEl = $("#grid");
+      const homeView = $("#homeView");
+      const detailsView = $("#detailsView");
+      const qInput = $("#q");
+      const clearBtn = $("#clearBtn");
+      const emptyState = $("#emptyState");
+
+      const allCount = $("#allCount");
+      const resultCount = $("#resultCount");
+
+      const modal = $("#readerModal");
+      const pdfViewer = $("#pdfViewer");
+      const readerTitle = $("#readerTitle");
+      const readerHint = $("#readerHint");
+      const closeReaderBtn = $("#closeReaderBtn");
+      const debugBox = $("#debugBox");
+
+      // ✅ احسب مسار هذه الصفحة (عشان أي مسارات تشتغل مهما مكان الفولدر)
+      const PAGE_BASE = new URL(".", location.href).href;
+      function resolvePath(p) {
+        return new URL(p, PAGE_BASE).href;
+      }
+
+      let ACTIVE_CURRENCY = "EGP";
+let ACTIVE_COUNTRY = "EG";
+
+function formatPrice(n) {
+  const cur = (ACTIVE_CURRENCY || "EGP").toUpperCase();
+  if (cur === "SAR") return `${n} ر.س`;
+  return `${n} جنيه`;
+}
+
+async function syncPricesFromBackend() {
+  try {
+    const res = await fetch("/api/prices", { cache: "no-store" });
+    if (!res.ok) return;
+
+    const data = await res.json();
+
+    ACTIVE_CURRENCY = data.currency || "EGP";
+    ACTIVE_COUNTRY = data.country || "EG";
+
+    const map = new Map((data.items || []).map((x) => [x.id, x]));
+    BOOKS.forEach((b) => {
+      const found = map.get(b.id);
+      if (found) b.price = found.price;
+    });
+  } catch (e) {}
+}
+
+      function escapeHtml(str) {
+        return String(str).replace(
+          /[&<>"']/g,
+          (m) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[m],
+        );
+      }
+
+      // ✅ normalize عربي: إزالة تشكيل + توحيد (أ/إ/آ) + (ة/ه) + (ى/ي) + مسافات
+      function normalizeArabic(s) {
+        return String(s || "")
+          .toLowerCase()
+          .replace(/[\u064B-\u065F]/g, "") // tashkeel
+          .replace(/[إأآٱ]/g, "ا")
+          .replace(/ى/g, "ي")
+          .replace(/ة/g, "ه")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      // ✅ highlight كلمة البحث داخل نص (عرض فقط)
+      function highlight(text, q) {
+        const t = String(text);
+        const qq = String(q || "").trim();
+        if (!qq) return escapeHtml(t);
+
+        // نحاول highlight بسيط بدون ما نكسر العربي:
+        // لو q فيه مسافات نأخذ أول كلمة قوية
+        const token = qq
+          .split(/\s+/)
+          .filter(Boolean)
+          .sort((a, b) => b.length - a.length)[0];
+        if (!token || token.length < 2) return escapeHtml(t);
+
+        const safe = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(safe, "gi");
+        return escapeHtml(t).replace(
+          re,
+          (m) => `<mark class="hl">${escapeHtml(m)}</mark>`,
+        );
+      }
+
+      /* =====================[ SEARCH ]===================== */
+      function buildIndexItem(b) {
+        const raw = `${b.title} ${b.author} ${b.price}`;
+        return normalizeArabic(raw);
+      }
+
+      // بحث احترافي: title/author/price + ترتيب (الأقرب بالأول)
+      function searchBooks(query) {
+        const q = normalizeArabic(query);
+        if (!q) return BOOKS.slice();
+
+        const parts = q.split(" ").filter(Boolean);
+
+        const scored = BOOKS.map((b) => {
+          const idx = buildIndexItem(b);
+          let score = 0;
+
+          // نقاط أعلى لو يبدأ بالكلمة
+          if (idx.startsWith(q)) score += 80;
+          // نقاط لو يحتوي كامل الجملة
+          if (idx.includes(q)) score += 50;
+
+          // نقاط لكل جزء
+          for (const p of parts) {
+            if (p.length < 2) continue;
+            if (idx.startsWith(p)) score += 20;
+            if (idx.includes(p)) score += 10;
+          }
+
+          return { b, score };
+        })
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score);
+
+        return scored.map((x) => x.b);
+      }
+
+      function updateStats(total, results) {
+        allCount.textContent = String(total);
+        resultCount.textContent = String(results);
+      }
+
+      /* =====================[ RENDER GRID ]===================== */
+      function renderGrid(list, query) {
+        const q = String(query || "").trim();
+
+        if (!list.length) {
+          gridEl.innerHTML = "";
+          emptyState.style.display = "block";
+          updateStats(BOOKS.length, 0);
+          return;
+        }
+
+        emptyState.style.display = "none";
+        updateStats(BOOKS.length, list.length);
+
+        gridEl.innerHTML = list
+          .map(
+            (b) => `
+            <article class="card" data-id="${b.id}" tabindex="0" role="button" aria-label="Open ${escapeHtml(b.title)}">
+              <div class="cover">
+                <img src="${escapeHtml(b.cover)}" alt="${escapeHtml(b.title)}" loading="lazy" />
+              </div>
+              <div class="body">
+                <h3 class="title">${highlight(b.title, q)}</h3>
+                <div class="meta">
+                  <span>✍️ ${highlight(b.author, q)}</span>
+                  <span class="price">${formatPrice(b.price)}</span>
+                </div>
+                <div class="mini">
+                  <span class="btn" aria-hidden="true">📖 التفاصيل</span>
+                  <span class="pill">معاينة: <b style="color:var(--text)">${b.previewPages}</b> صفحات</span>
+                </div>
+              </div>
+            </article>
+          `,
+          )
+          .join("");
+
+        gridEl.querySelectorAll(".card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const id = card.getAttribute("data-id");
+            location.hash = `#/book/${id}`;
+          });
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              card.click();
+            }
+          });
+        });
+      }
+
+      /* =====================[ DETAILS ]===================== */
+      function renderDetails(book) {
+        detailsView.innerHTML = `
+          <div class="details">
+            <div class="details-top">
+              <div class="details-cover">
+                <img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)}" />
+              </div>
+              <div class="details-info">
+                <h3>${escapeHtml(book.title)}</h3>
+                <p class="byline">✍️ <strong>${escapeHtml(book.author)}</strong></p>
+
+                <div class="kv">
+                  <span class="pill">السعر: <b style="color:var(--gold)">${formatPrice(book.price)}</b></span>
+                  <span class="pill">المعاينة: <b>${book.previewPages}</b> صفحات</span>
+                  <span class="pill">عرض كصور Canvas (قراءة فقط)</span>
+                </div>
+
+                <p class="desc">${escapeHtml(book.blurb)}</p>
+
+                <div class="actions">
+                  <button class="btn primary" id="openReaderBtn">📚 تصفح المعاينة</button>
+                  <button class="btn" id="addToCartBtn" type="button">🛒 إضافة للسلة</button>
+                  <a class="btn" id="buyNowBtn" href="checkout.html" data-require-auth>✅ شراء الآن</a>
+                  <button class="btn" onclick="location.hash='#/'">⬅ رجوع</button>
+                </div>
+
+                <p class="hint" style="margin-top:10px">
+                  ملاحظة: العرض كـ Canvas يقلل التحميل، لكن أقوى حماية فعليًا تكون عبر Backend + صلاحيات.
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+        $("#openReaderBtn").addEventListener("click", () => openReader(book));
+        const _add = document.getElementById("addToCartBtn");
+        if (_add) _add.addEventListener("click", () => { addToCart(book, 1); openCart(); });
+      }
+
+      function showHome() {
+        detailsView.style.display = "none";
+        homeView.style.display = "";
+      }
+      function showDetails() {
+        homeView.style.display = "none";
+        detailsView.style.display = "";
+      }
+
+      /* =====================[ ROUTER ]===================== */
+      function router() {
+        const hash = location.hash || "#/";
+        const match = hash.match(/^#\/book\/(.+)$/);
+
+        if (!match) {
+          showHome();
+          renderGrid(searchBooks(qInput.value), qInput.value);
+          return;
+        }
+
+        const bookId = match[1];
+        const book = BOOKS.find((b) => b.id === bookId);
+        if (!book) {
+          location.hash = "#/";
+          return;
+        }
+
+        showDetails();
+        renderDetails(book);
+      }
+
+      /* =====================[ PDF READER ]===================== */
+      // ✅ اضبط worker بعد ما pdfjsLib يبقى موجود
+      function setupPdfWorker() {
+        if (window.pdfjsLib?.GlobalWorkerOptions) {
+          pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        }
+      }
+
+      function runModeHint() {
+        if (location.protocol === "file:") {
+          return "⚠️ أنت فاتح الصفحة بـ file:///.\nلازم Live Server (http) عشان PDF.js يقرأ ملفات PDF.";
+        }
+        return `✅ Running on: ${location.protocol}//`;
+      }
+
+      async function fileExists(url) {
+        try {
+          const res = await fetch(url, {
+            method: "GET",
+            headers: { Range: "bytes=0-0" },
+          });
+          return res.ok || res.status === 206;
+        } catch {
+          return false;
+        }
+      }
+
+      function watermarkText(bookTitle) {
+        const d = new Date().toLocaleString("ar-EG");
+        return `قراءة فقط • ${bookTitle} • ${d} • مكتبتك`;
+      }
+
+      let activeTask = null;
+
+      async function openReader(book) {
+        pdfViewer.innerHTML = "";
+        debugBox.textContent = "";
+        readerTitle.textContent = `📚 معاينة: ${book.title}`;
+        readerHint.textContent = `عرض ${book.previewPages} صفحات`;
+        modal.classList.add("open");
+
+        debugBox.textContent = `${runModeHint()}\n\n`;
+
+        if (location.protocol === "file:") {
+          debugBox.textContent += "❌ افتح عبر Live Server.";
+          return;
+        }
+
+        // ✅ تأكد مكتبة PDF.js اتحملت
+        if (!window.pdfjsLib) {
+          debugBox.textContent +=
+            "❌ مكتبة PDF.js لم تُحمّل.\nجرّب تحديث الصفحة (Ctrl+F5) أو تأكد من الإنترنت/الـ CDN.";
+          return;
+        }
+
+        setupPdfWorker();
+
+        const absUrl = resolvePath(book.previewPdf);
+        debugBox.textContent += `📌 ملف المعاينة:\n${absUrl}\n`;
+
+        const ok = await fileExists(absUrl);
+        if (!ok) {
+          debugBox.textContent +=
+            "\n❌ الملف غير موجود أو المسار خطأ.\n" +
+            "تأكد أن الملف موجود داخل فولدر books بجانب صفحة HTML.\n" +
+            "مثال: books/book1-preview.pdf";
+          return;
+        }
+
+        try {
+          activeTask?.destroy?.();
+        } catch {}
+        activeTask = null;
+
+        try {
+          activeTask = pdfjsLib.getDocument({ url: absUrl });
+          const pdf = await activeTask.promise;
+
+          const total = Math.min(
+            Math.max(1, Number(book.previewPages || 1)),
+            pdf.numPages,
+          );
+
+          for (let pageNum = 1; pageNum <= total; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+
+            const baseScale = window.innerWidth < 560 ? 1.12 : 1.35;
+            const viewport = page.getViewport({ scale: baseScale });
+
+            const wrap = document.createElement("div");
+            wrap.className = "pageWrap";
+
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d", { alpha: false });
+
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+
+            const wm = document.createElement("div");
+            wm.className = "wm";
+            wm.textContent = watermarkText(book.title);
+
+            wrap.appendChild(canvas);
+            wrap.appendChild(wm);
+            pdfViewer.appendChild(wrap);
+
+            await page.render({ canvasContext: ctx, viewport }).promise;
+          }
+
+          debugBox.textContent += ``;
+        } catch (err) {
+          debugBox.textContent += `\n❌ خطأ PDF.js:\n${String(err?.message || err)}`;
+        }
+      }
+
+      function closeReader() {
+        modal.classList.remove("open");
+        pdfViewer.innerHTML = "";
+        debugBox.textContent = "";
+        try {
+          activeTask?.destroy?.();
+        } catch {}
+        activeTask = null;
+      }
+
+      closeReaderBtn.addEventListener("click", closeReader);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeReader();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open"))
+          closeReader();
+      });
+
+      /* =====================[ SECURITY (UI LEVEL) ]===================== */
+      document.addEventListener("contextmenu", (e) => {
+        if (modal.classList.contains("open")) e.preventDefault();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("open")) return;
+
+        const k = e.key.toLowerCase();
+        const blocked =
+          (e.ctrlKey && ["s", "p", "u"].includes(k)) ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(k)) ||
+          k === "printscreen";
+
+        if (blocked) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      });
+
+      /* =====================[ SEARCH UX ]===================== */
+      function debounce(fn, ms) {
+        let t;
+        return (...args) => {
+          clearTimeout(t);
+          t = setTimeout(() => fn(...args), ms);
+        };
+      }
+
+      const onSearch = debounce(() => {
+        if ((location.hash || "#/") !== "#/") return;
+        const q = qInput.value;
+        renderGrid(searchBooks(q), q);
+      }, 120);
+
+      qInput.addEventListener("input", onSearch);
+
+      clearBtn.addEventListener("click", () => {
+        qInput.value = "";
+        qInput.focus();
+        if ((location.hash || "#/") === "#/") renderGrid(BOOKS, "");
+      });
+
+      /* =====================[ INIT ]===================== */
+      window.addEventListener("hashchange", router);
+
+      // أرقام الإحصائيات
+      updateStats(BOOKS.length, BOOKS.length);
+
+      // ✅ هات العملة والأسعار من السيرفر الأول
+syncPricesFromBackend().finally(() => {
+  // أول عرض
+  renderGrid(BOOKS, "");
+  router();
+});
+
+
+      /* =====================[ CART (Books) ]===================== */
+      const SETTINGS = {
+        currency: "جنيه",
+        adminWhatsApp: "201000051078", // رقم دولي بدون +
+        storeName: "مؤسسة الفردوس — إصدارات الكتب",
+      };
+
+      const CART_KEY = "school_cart"; // نفس المفتاح عشان checkout.html يقرأه
+      const PROFILE_KEY = "school_profile";
+
+      const cartBtn = document.getElementById("cartBtn");
+      const cartDrawer = document.getElementById("cartDrawer");
+      const closeCart = document.getElementById("closeCart");
+      const cartItems = document.getElementById("cartItems");
+      const cartTotalEl = document.getElementById("cartTotal");
+      const cartCountEl = document.getElementById("cartCount");
+      const clearCartBtn = document.getElementById("clearCart");
+      const sendWA = document.getElementById("sendWA");
+
+      let CART = [];
+      try {
+        CART = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        if (!Array.isArray(CART)) CART = [];
+      } catch {
+        CART = [];
+      }
+
+      function saveCart() {
+        localStorage.setItem(CART_KEY, JSON.stringify(CART));
+      }
+      function cartCount() {
+        return CART.reduce((a, b) => a + (Number(b.qty) || 0), 0);
+      }
+      function cartTotal() {
+        return CART.reduce((a, b) => a + (Number(b.qty) || 0) * (Number(b.price) || 0), 0);
+      }
+
+      function renderCart() {
+        if (!cartItems) return;
+        if (!CART.length) {
+          cartItems.innerHTML = `<div class="cartEmpty muted">سلتك فارغة — جرّب تضيف كتب 😉</div>`;
+        } else {
+          cartItems.innerHTML = CART.map((item, index) => `
+            <div class="cartItem" data-row="${index}">
+              <div class="cartItem__img">
+                <img src="${item.img || item.cover || ""}" alt="${item.title || ""}" loading="lazy"
+                  onerror="this.style.display='none';" />
+              </div>
+
+              <div class="cartItem__meta">
+                <div class="cartItem__top">
+                  <p class="cartItem__title">${escapeHtml(item.title || "")}</p>
+                  <button class="cartItem__remove" type="button" data-remove="${index}" aria-label="حذف">✕</button>
+                </div>
+
+                <div class="cartItem__bottom">
+                  <div class="cartItem__price">
+                    <span class="muted">السعر</span>
+                    <strong>${Number(item.price || 0).toLocaleString("ar-EG")}</strong>
+                    <span class="muted">${SETTINGS.currency}</span>
+                  </div>
+
+                  <div class="qty" aria-label="الكمية">
+                    <button type="button" data-dec="${index}" aria-label="تقليل">−</button>
+                    <span>${Number(item.qty || 1)}</span>
+                    <button type="button" data-inc="${index}" aria-label="زيادة">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        if (cartTotalEl) cartTotalEl.textContent = cartTotal().toLocaleString("ar-EG");
+        if (cartCountEl) cartCountEl.textContent = String(cartCount());
+        saveCart();
+      }
+
+      function addToCart(bookObj, qty = 1) {
+        const product = {
+          id: String(bookObj.id),
+          title: bookObj.title,
+          price: Number(bookObj.price || 0),
+          img: bookObj.cover, // نخزن الغلاف كصورة
+          qty: Number(qty || 1),
+        };
+
+        const found = CART.find((p) => String(p.id) === product.id);
+        if (found) found.qty = Number(found.qty || 0) + product.qty;
+        else CART.push(product);
+
+        renderCart();
+      }
+
+      function openCart() {
+        if (!cartDrawer) return;
+        cartDrawer.setAttribute("aria-hidden", "false");
+      }
+      function closeCartDrawer() {
+        if (!cartDrawer) return;
+        cartDrawer.setAttribute("aria-hidden", "true");
+      }
+
+      // events: open/close
+      if (cartBtn) cartBtn.addEventListener("click", openCart);
+      if (closeCart) closeCart.addEventListener("click", closeCartDrawer);
+      if (cartDrawer) cartDrawer.addEventListener("click", (e) => {
+        if (e.target === cartDrawer) closeCartDrawer();
+      });
+
+      if (cartItems) cartItems.addEventListener("click", (e) => {
+        const inc = e.target.dataset.inc;
+        const dec = e.target.dataset.dec;
+        const rem = e.target.dataset.remove;
+
+        if (inc != null) {
+          CART[Number(inc)].qty = Number(CART[Number(inc)].qty || 0) + 1;
+          renderCart();
+          return;
+        }
+        if (dec != null) {
+          CART[Number(dec)].qty = Number(CART[Number(dec)].qty || 0) - 1;
+          if (Number(CART[Number(dec)].qty || 0) <= 0) CART.splice(Number(dec), 1);
+          renderCart();
+          return;
+        }
+        if (rem != null) {
+          CART.splice(Number(rem), 1);
+          renderCart();
+          return;
+        }
+      });
+
+      if (clearCartBtn) clearCartBtn.addEventListener("click", () => {
+        CART = [];
+        renderCart();
+      });
+
+      function buildOrderText() {
+        const profile = (() => {
+          try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); } catch { return {}; }
+        })();
+
+        const lines = [];
+        lines.push(`🛒 طلب جديد — ${SETTINGS.storeName}`);
+        lines.push("—");
+        if (profile.name) lines.push(`الاسم: ${profile.name}`);
+        if (profile.phone) lines.push(`الهاتف: ${profile.phone}`);
+        if (profile.address) lines.push(`العنوان: ${profile.address}`);
+        lines.push("—");
+        lines.push("🧾 الكتب:");
+        CART.forEach((it) => {
+          lines.push(`• ${it.title} × ${it.qty} = ${(Number(it.qty||0) * Number(it.price||0)).toLocaleString("ar-EG")} ${SETTINGS.currency}`);
+        });
+        lines.push("—");
+        lines.push(`الإجمالي: ${cartTotal().toLocaleString("ar-EG")} ${SETTINGS.currency}`);
+        lines.push("—");
+        lines.push("✅ برجاء تأكيد التوفر ووقت التسليم.");
+        return lines.join("\n");
+      }
+
+      if (sendWA) sendWA.addEventListener("click", () => {
+        if (!CART.length) { alert("السلة فارغة."); return; }
+        const msg = encodeURIComponent(buildOrderText());
+        const url = `https://wa.me/${SETTINGS.adminWhatsApp}?text=${msg}`;
+        window.open(url, "_blank", "noopener");
+      });
+
+      // Hook: add-to-cart button in details view
+      window.addEventListener("hashchange", () => {
+        // re-bind if we are in details
+        const hash = location.hash || "#/";
+        const match = hash.match(/^#\/book\/(.+)$/);
+        if (!match) return;
+        const bookId = match[1];
+        const b = BOOKS.find((x) => x.id === bookId);
+        if (!b) return;
+        const addBtn = document.getElementById("addToCartBtn");
+        if (addBtn) {
+          addBtn.onclick = () => {
+            addToCart(b, 1);
+            openCart();
+          };
+        }
+      });
+
+      // initial render
+      renderCart();
+
+    </script>
+  
+  
+    <!-- Firebase + Auth Guard (لا يعطل الموقع لو غير مُعد) -->
+    <script type="module" src="./firebase.js"></script>
+    <script type="module" src="./auth-guard.js"></script>
+
+
+    <!-- Cart Drawer (Books) -->
+    
+
+    
+    <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-label="تنبيه"
+         style="position:fixed;inset:0;display:none;z-index:1001;background:rgba(0,0,0,.55);">
+      <div data-close style="position:absolute;inset:0"></div>
+      <div style="position:relative;margin:10vh auto 0;max-width:520px;width:92vw;background:#0f1220;color:#fff;
+                  border:1px solid rgba(214,181,110,.18);border-radius:18px;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 14px;border-bottom:1px solid rgba(214,181,110,.14);">
+          <h3 id="modalTitle" style="margin:0;font-size:16px">تنبيه</h3>
+          <button class="iconBtn" data-close aria-label="إغلاق" type="button">✕</button>
+        </div>
+        <div id="modalBody" style="padding:14px;line-height:1.9"></div>
+        <div id="modalActions" style="padding:14px;display:flex;gap:10px;flex-wrap:wrap"></div>
+      </div>
+    </div>
+
+
+
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>طلبات العملاء</title>
+    <link rel="stylesheet" href="./orders.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <h1>طلبات العملاء</h1>
+        <div class="actions">
+          <a class="btn" href="index.html">الرجوع للرئيسية</a>
+          <button class="btn btn--ghost" id="refreshBtn" type="button">
+            تحديث
+          </button>
+          <button class="btn btn--ghost" id="lockBtn" type="button">قفل الجرد</button>
+          <button class="btn btn--danger" id="logoutBtn" type="button">
+            تسجيل خروج
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <div class="card__head">
+          <h2>قائمة الطلبات</h2>
+          <div class="meta" id="metaInfo">...</div>
+        </div>
+
+        <div class="toolbar">
+          <input
+            id="q"
+            class="input"
+            type="search"
+            placeholder="ابحث باسم العميل / الهاتف / المنتج..."
+          />
+          <select id="status" class="select">
+            <option value="all">كل الحالات</option>
+            <option value="confirmed">مؤكد</option>
+            <option value="pending">غير مؤكد</option>
+          </select>
+          <select id="limit" class="select">
+            <option value="50">آخر 50</option>
+            <option value="100">آخر 100</option>
+            <option value="200">آخر 200</option>
+          </select>
+        </div>
+
+        <div id="state" class="state">جارٍ التحميل…</div>
+
+        <div id="orders" class="orders" hidden></div>
+      </section>
+    </main>
+
+    <!-- لازم firebase.js عندك يكون شغال ويصدّر db/auth -->
+    <script type="module" src="./orders.js"></script>
+  </body>
+</html>

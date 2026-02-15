@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // ✅ Admin by email (بدّل الإيميلات بإيميلك الحقيقي)
+    function isAdmin() {
+      return signedIn()
+        && (request.auth.token.email in [
+          "YOUR_ADMIN_EMAIL@gmail.com"
+        ]);
+    }
+
+    // =========================
+    // 1) Users
+    // =========================
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+
+      // create profile (بدون role)
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && !('role' in request.resource.data);
+
+      // user can update his profile لكن ممنوع يغير role
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role;
+
+      allow delete: if false;
+    }
+
+    // =========================
+    // 2) Books
+    // =========================
+    match /books/{bookId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // =========================
+    // 3) Prices
+    // =========================
+    match /prices/{id} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // =========================
+    // 4) Orders (ADMIN ONLY read)
+    // =========================
+    match /orders/{orderId} {
+      // create: user creates only his order + createdAt must be server time
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+
+      // ✅ READ: ADMIN ONLY (جرد)
+      allow read: if isAdmin();
+
+      // ✅ update/delete: admin only
+      allow update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

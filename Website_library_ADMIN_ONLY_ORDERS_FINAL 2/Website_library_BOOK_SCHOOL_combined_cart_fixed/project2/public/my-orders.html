@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <script src="/config.js"></script>
+    <meta charset="UTF-8" />
+    <title>طلباتي</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #f3f4f6;
+      }
+      .box {
+        max-width: 800px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+      }
+      .order {
+        border-bottom: 1px solid #ddd;
+        padding: 10px 0;
+      }
+      .order:last-child {
+        border: 0;
+      }
+      .badge {
+        background: #2563eb;
+        color: #fff;
+        padding: 3px 8px;
+        border-radius: 5px;
+        font-size: 12px;
+      }
+    </style>
+  <script>/*MY_ORDERS_DISABLED*/
+alert("هذه الصفحة غير متاحة.");
+location.replace("index.html");
+</script>
+</head>
+
+  <body>
+    <div class="box">
+      <h2>📦 طلباتي</h2>
+      <div id="orders"></div>
+    </div>
+
+    <script type="module" src="my-orders.js"></script>
+  
+    <!-- Firebase + Auth Guard (لا يعطل الموقع لو غير مُعد) -->
+    <script type="module" src="./firebase.js"></script>
+    <script type="module" src="./auth-guard.js"></script>
+
+</body>
+</html>

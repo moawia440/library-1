@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0B0820" />
+    <title>مؤسسة الفردوس  للطبع والنشر والتوزيع </title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- <script type="module" src="/assets/js/quote/quote-ui.js"></script>
+<button class="noti-footer" id="notiAllBtn" type="button">
+      إظهار الكل
+    </button>
+     -->
+<link rel="icon" href="assets/logo.jpg">
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- =====================[ SPLASH / LOADER VIP ]================ -->
+    <div class="splash" id="bootSplash" aria-hidden="false">
+      <div class="splash__bg" aria-hidden="true"></div>
+      <div class="splash__card" role="status" aria-label="تحميل الموقع">
+        <div class="splash__logo" aria-hidden="true"></div>
+
+        <div class="splash__txt">
+          <strong>الفردوس</strong>
+          <span> للطبع والنشر والتوزيع </span>
+        </div>
+
+        <div class="splash__bar" aria-hidden="true">
+          <i></i>
+        </div>
+        <div class="splash__hint">جارٍ تجهيز التجربة…</div>
+      </div>
+    </div>
+    <!-- ===================[ /SPLASH / LOADER VIP ]================= -->
+
+    <!-- =====================[ TOP PROGRESS BAR ]================ -->
+    <div class="scrollbar" id="scrollbar"></div>
+    <!-- ===================[ /TOP PROGRESS BAR ]================= -->
+
+    <!-- =====================[ HEADER ]========================== -->
+    <header class="header" id="header">
+      <div class="container header__row">
+        <!-- Brand -->
+        <a class="brand" href="#top" aria-label="الرئيسية">
+          <span class="brand__logo" aria-hidden="true"></span>
+          <span class="brand__txt">
+            <strong>الفردوس</strong>
+            <em>للطبع والنشر والتوزيع</em>
+          </span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="nav" aria-label="القائمة">
+
+  <!-- Notifications
+<div class="noti">
+  <button id="notiBtn" class="noti__btn" type="button" aria-label="الإشعارات">
+    🔔 <span id="notiBadge" class="noti__badge" hidden>0</span>
+  </button>
+  
+
+  <div id="notiPanel" class="noti__panel" hidden>
+    <div class="noti__head">
+      <strong>الإشعارات</strong>
+      <button id="notiClose" class="noti__close" type="button">✕</button>
+    </div>
+
+    <div id="notiList" class="noti__list">
+      <div class="noti__empty">مفيش إشعارات دلوقتي</div>
+    </div>
+    
+  </div>
+</div>
+ -->
+
+
+  <!-- Links -->
+   
+  <a href="book.html">الإصدارات</a>
+  <a href="#videoReleases">إصدارات فيديو</a>
+  <a href="#offers">العروض</a>
+  <a href="#fairs">المعارض</a>
+  <a href="#services">خدماتنا</a>
+<!--  <a href="pricing.html">تسعير /طباعة</a>-->
+   <a href="book.html">إصدارات الكتب</a>
+  <!-- <a href="school.html">الأدوات المدرسية</a> -->
+  <a href="#contact">تواصل</a>
+
+  
+  
+
+<!-- <a class="btn btn--primary" href="orders.html"> طلباتي </a> -->
+
+
+</nav>
+
+        <!-- Actions -->
+        <div class="header__actions">
+          <button
+            class="btn btn--ghost"
+            id="themeBtn"
+            type="button"
+            aria-label="تبديل الوضع"
+          >
+            🌗 
+          </button>
+<button class="btn btn--primary" id="btnGoogleLogin">تسجيل دخول بجوجل</button>
+  <a href="profile.html" id="profileBtn" style="display:none" class="nav-link">
+  👤 حسابي
+</a>
+         
+
+          <button
+            class="iconBtn hamb"
+            id="hambBtn"
+            type="button"
+            aria-label="فتح القائمة"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div class="container mobileNav is-hidden" id="mobileNav">
+        <a href="book.html">الإصدارات</a>
+        <a href="#videoReleases">إصدارات فيديو</a>
+        <a href="#offers">العروض</a>
+        <a href="#fairs">المعارض</a>
+        <a href="#services">خدماتنا</a>
+      <!--  <a href="pricing.html">تسعير/طباعة</a>-->
+        <a href="book.html">إصدارات الكتب</a>
+        <a href="school.html">الأدوات المدرسية</a>
+        <a href="#contact">تواصل</a>
+      </div>
+    </header>
+    <!-- ===================[ /HEADER ]=========================== -->
+
+    <main id="top">
+      <!-- =====================[ HERO ]=========================== -->
+      <div class="hero__content hero__content--media">
+  <figure class="heroMedia" aria-label="صورة تعبّر عن الكتاب وروح الكتب">
+    <img
+      src="banar4.png"
+      alt="صورة تعبّر عن الكتاب وروح الكتب"
+      loading="eager"
+      decoding="async"
+    />
+  </figure>
+
+  <div class="hero__cta">
+    <a class="btn btn--primary" href="school.html"> الأدوات المدرسية</a>
+    <a class="btn btn--ghost" href="book.html">  إصدارات الكتب</a>
+   <!-- <a class="btn btn--ghost" href="pricing.html">اطلب تسعيراً الآن</a>-->
+  </div>
+</div>
+<!-- =====================[ Supporting companies]=========================== -->
+
+<div class="Infinite" style="--n: 3;--s: 100px;max-width: 500px;">
+   <img src="assets/brand1.png">
+  <img src="assets/brand2.png">
+  <img src="assets/brand3.png">
+  <img src="assets/brand4.png">
+  <img src="assets/brand5.png">
+  <img src="assets/brand6.png">
+</div>
+
+
+
+<!-- =====================[ End Supporting companies]=========================== -->
+
+            <div class="hero__stats">
+              <div class="stat">
+                <strong>إسلامي</strong><span>محتوى أساسي</span>
+              </div>
+              <div class="stat">
+                <strong>طباعة للغير</strong><span>مواصفات دقيقة</span>
+              </div>
+              <div class="stat">
+                <strong>معارض</strong><span>محلية ودولية</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__frame" aria-label="عارض صور">
+            <div class="heroFrame" id="heroFrame">
+              <div
+                class="heroFrame__stage"
+                id="heroStage"
+                aria-live="polite"
+              ></div>
+
+              <div class="heroFrame__controls">
+                <button
+                  class="iconBtn"
+                  id="heroPrev"
+                  type="button"
+                  aria-label="السابق"
+                >
+                  ‹
+                </button>
+                <button
+                  class="iconBtn"
+                  id="heroNext"
+                  type="button"
+                  aria-label="التالي"
+                >
+                  ›
+                </button>
+              </div>
+
+              <div
+                class="heroFrame__dots"
+                id="heroDots"
+                aria-hidden="true"
+              ></div>
+            </div>
+
+            <p class="hint">
+              <!-- الصور لا تُقص افتراضيًا للحفاظ على الإطار كاملًا (يمكن تحويلها
+              Cover من الإعدادات).-->
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- ===================[ /HERO ]=========================== -->
+
+      <!-- =====================[ RELEASES ]======================= -->
+      
+
+      <!-- =====================[ VIDEO RELEASES ]================== -->
+      <section class="section section--soft" id="videoReleases">
+        <div class="container">
+          <div class="section__head">
+            <h2>إصدارات فيديو (15 ثانية)</h2>
+            <p ></p>
+          </div>
+          <div class="videoGrid" id="videoGrid"></div>
+        </div>
+      </section>
+
+      <!-- =====================[ OFFERS ]========================== -->
+      <section class="section" id="offers">
+        <div class="container">
+          <div class="section__head">
+            <h2>عروض تسويقية</h2>
+            <p>    </p>
+          </div>
+          <div class="offerGrid" id="offerGrid"></div>
+        </div>
+      </section>
+
+      <!-- =====================[ FAIRS VIP ORBIT ]================= -->
+   <section class="section section--soft" id="fairs">
+  <div class="container fairsMarquee">
+    <header class="fairsMarquee__head">
+      <div>
+        <h2 class="fairsMarquee__title">مشاركات المعارض</h2>
+        <p class="fairsMarquee__sub">شريط صور يتحرك تلقائيًا للأبد — مثل Supabase.</p>
+      </div>
+    </header>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-label="صور مشاركات المعارض">
+      <div class="marquee__fade marquee__fade--l" aria-hidden="true"></div>
+      <div class="marquee__fade marquee__fade--r" aria-hidden="true"></div>
+
+      <div class="marquee__viewport" id="fairsMarquee">
+        <div class="marquee__track" id="fairsMarqueeTrack">
+          <!-- عناصر الصور (بدّل src بالصور بتاعتك) -->
+          <a class="marquee__item" href="#" aria-label="معرض 1">
+            <img src="assets/imge12.jpg" alt="معرض 1" loading="lazy" />
+          </a>
+
+          <a class="marquee__item" href="#" aria-label="معرض 2">
+            <img src="assets/imge13.jpg" alt="معرض 2" loading="lazy" />
+          </a>
+
+          <a class="marquee__item" href="#" aria-label="معرض 3">
+            <img src="assets/imge14.jpg" alt="معرض 3" loading="lazy" />
+          </a>
+
+          <a class="marquee__item" href="#" aria-label="معرض 4">
+            <img src="assets/imge15.jpg" alt="معرض 4" loading="lazy" />
+          </a>
+
+          <a class="marquee__item" href="#" aria-label="معرض 5">
+            <img src="assets/imge3.jpg" alt="معرض 5" loading="lazy" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- ===================[ /FAIRS ]=========================== -->
+
+      <!-- =====================[ SERVICES ]======================== -->
+      <section class="section section--soft" id="services">
+  <div class="container who">
+    <header class="who__head">
+      <h2 class="who__title">ماذا تقدّم مؤسسة الفردوس؟</h2>
+      <p class="who__lead">
+        نحن مؤسسة متخصصة في <strong>الطباعة والنشر والتوزيع</strong>، وتوفير
+        <strong>الأدوات المدرسية</strong>، مع التزام ثابت بـ
+        <strong>أعلى جودة بأفضل سعر</strong> وإمكانيات تنفيذ تليق بعميل يبحث عن
+        الاحتراف.
+      </p>
+    </header>
+
+    <div class="who__layout">
+      <!-- لوحة القصة / التعريف -->
+      <article class="whoCard reveal" aria-label="نبذة المؤسسة">
+        <div class="whoCard__glow" aria-hidden="true"></div>
+
+        <div class="whoCard__badge">
+          <span class="whoBadgeDot" aria-hidden="true"></span>
+          <span>هوية نشر وطباعة متكاملة</span>
+        </div>
+
+        <h3 class="whoCard__title">
+          من الفكرة… إلى كتاب جاهز… ثم توزيع فعلي
+        </h3>
+
+        <p class="whoCard__text">
+          نعمل كمنظومة متكاملة: <strong>إعداد ونشر</strong>، ثم
+          <strong>طباعة للغير</strong> بمواصفات دقيقة، ثم
+          <strong>توزيع</strong> وتجهيز <strong>مشاركات المعارض</strong>.
+          كما نوفر <strong>الأدوات المدرسية</strong> داخل نفس المنصة لتجربة شراء
+          أسهل وأسرع.
+        </p>
+
+        <div class="whoPoints" role="list" aria-label="مميزاتنا الأساسية">
+          <div class="whoPoint" role="listitem">
+            <span class="whoPoint__k">جودة</span>
+            <span class="whoPoint__v">خامات + ضبط طباعة + تشطيب محترف</span>
+          </div>
+          <div class="whoPoint" role="listitem">
+            <span class="whoPoint__k">سعر</span>
+            <span class="whoPoint__v">أفضل قيمة مقابل الجودة وباقات مرنة</span>
+          </div>
+          <div class="whoPoint" role="listitem">
+            <span class="whoPoint__k">سرعة</span>
+            <span class="whoPoint__v">تنفيذ منظم وتسليم وفق خطة تشغيل</span>
+          </div>
+          <div class="whoPoint" role="listitem">
+            <span class="whoPoint__k">ثقة</span>
+            <span class="whoPoint__v">تجربة واضحة من التسعير حتى التسليم</span>
+          </div>
+          <div class="whoPoint" role="listitem">
+            <span class="whoPoint__k">أدوات مدرسية</span>
+            <span class="whoPoint__v">   مكتبة شاملة تضم كل ما تحتاجه من الأدوات الدراسية والمكتبية في مكان واحد.  </span>
+          </div>
+          
+        </div>
+
+        <div class="whoCard__cta">
+         
+          <a class="btn btn--ghost" href="school.html">تصفح الأدوات المدرسية</a>
+          <a class="btn btn--ghost" href="#contact">تواصل سريع</a>
+        </div>
+      </article>
+
+      <!-- مجالات الخدمة (مش كروت تقليدية) -->
+      <aside class="whoStack" aria-label="مجالات عمل المؤسسة">
+        <div class="whoStrip reveal">
+          <div class="whoStrip__icon" aria-hidden="true">🖨️</div>
+          <div class="whoStrip__txt">
+            <strong>الطباعة للغير</strong>
+            <span>ورق • تجليد • ألوان • سلوفان • تشطيب وفق المواصفات</span>
+          </div>
+        </div>
+
+        <div class="whoStrip reveal">
+          <div class="whoStrip__icon" aria-hidden="true">📚</div>
+          <div class="whoStrip__txt">
+            <strong>النشر والإصدار</strong>
+            <span>تجهيز إصدار • إخراج • مراجعة هوية • جاهزية للطباعة</span>
+          </div>
+        </div>
+
+        <div class="whoStrip reveal">
+          <div class="whoStrip__icon" aria-hidden="true">🚚</div>
+          <div class="whoStrip__txt">
+            <strong>التوزيع والتوريد</strong>
+            <span>خطة توزيع • تجهيز عروض للمكتبات والجهات • متابعة</span>
+          </div>
+        </div>
+
+        <div class="whoStrip reveal">
+          <div class="whoStrip__icon" aria-hidden="true">🏷️</div>
+          <div class="whoStrip__txt">
+            <strong>المعارض</strong>
+            <span>      مشاركات محلية ودولية</span>
+          </div>
+        </div>
+
+        <div class="whoStrip reveal">
+          <div class="whoStrip__icon" aria-hidden="true">🎒</div>
+          <div class="whoStrip__txt">
+            <strong>الأدوات المدرسية</strong>
+            <span>تشكيلة أدوات • طلب سريع • تجربة شراء بسيطة</span>
+          </div>
+        </div>
+
+        <div class="whoTrust reveal" aria-label="الثقة والشراكات">
+          <h4 class="whoTrust__title">ثقة وشراكات</h4>
+          <p class="whoTrust__text">
+            نفتخر بأننا <strong>الموزّع المعتمد</strong> لإصدارات
+            <strong>فريق واعي لمحاربة الإباحية</strong>، ونساهم في نشر
+            <strong>الكتب الدينية</strong> وإصدارات المؤسسة الخاصة.
+          </p>
+          <div class="whoTrust__mini">
+            <span class="whoMini">إصدارات دينية</span>
+            <span class="whoMini">إصدارات خاصة</span>
+            <span class="whoMini">ناشئة</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+
+      <!-- =====================[ QUOTE ]=========================== -->
+      
+      <!-- =====================[ CONTACT ]========================= -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section__head">
+            <h2>تواصل</h2>
+            <p>        </p>
+          </div>
+
+          <div class="contactGrid">
+            <div class="contactCard">
+              <h3>العنوان</h3>
+              <p>الإسكندرية — (  الورديان- شارع الامان -محطة ترام خفاجة)</p>
+            </div>
+            <div class="contactCard">
+              <h3>هاتف/واتساب</h3>
+              <p>  01220482504</p>
+            </div>
+            <div class="contactCard">
+              <h3>فيسبوك</h3>
+              <p><a href="https://www.facebook.com/share/1AgnNdhx2d/" target="_blank" rel="noopener"> https://www.facebook.com/share/1AgnNdhx2d/</a></p>
+            </div>
+          </div>
+
+          
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================[ MODALS ]=========================== -->
+    <div class="modal" id="bookModal" aria-hidden="true">
+      <div class="modal__backdrop" data-close-book></div>
+      <div class="modal__panel modal__panel--wide">
+        <div class="modal__head">
+          <h3 id="bookTitle">تفاصيل الإصدار</h3>
+          <button class="iconBtn" data-close-book type="button">✕</button>
+        </div>
+        <div class="modal__body" id="bookBody"></div>
+      </div>
+    </div>
+
+    <div
+      class="modal"
+      id="mediaModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-label="وسائط المعارض"
+    >
+      <div class="modal__backdrop" data-close-media></div>
+      <div class="modal__panel modal__panel--wide">
+        <div class="modal__head">
+          <h3 id="mediaTitle">وسائط المعارض</h3>
+          <button class="iconBtn" data-close-media aria-label="إغلاق">✕</button>
+        </div>
+        <div class="modal__body" id="mediaBody"></div>
+      </div>
+    </div>
+
+    <div
+      class="modal"
+      id="modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-label="تنبيه"
+    >
+      <div class="modal__backdrop" data-close></div>
+      <div class="modal__panel">
+        <div class="modal__head">
+          <h3 id="modalTitle">تنبيه</h3>
+          <button class="iconBtn" data-close aria-label="إغلاق">✕</button>
+        </div>
+        <div class="modal__body" id="modalBody"></div>
+        <div class="modal__actions" id="modalActions"></div>
+      </div>
+    </div>
+
+    <footer class="vipFooter" role="contentinfo">
+  <div class="container vipFooter__row">
+    <!-- Right: Logo + Name -->
+    <a class="vipFooter__brand" href="#top" aria-label="العودة للأعلى">
+      <span class="vipFooter__logo" aria-hidden="true"></span>
+      <span class="vipFooter__brandTxt">
+        <strong>  مؤسسة الفردوس للطباعة والتوزيع</strong>
+        <em>روح الكتب • إصدارات • معرفة</em>
+      </span>
+    </a>
+
+    <!-- Left: Copyright -->
+    <div class="vipFooter__copy">
+      <span>© <span id="yearNow"></span> جميع الحقوق محفوظة</span>
+      <span class="vipFooter__sep">•</span>
+      <a class="vipFooter__link" href="#contact">تواصل معنا</a>
+    </div>
+  </div>
+</footer>
+
+<!-- سنة الفوتر -->
+    <script>
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- Firebase + Auth Guard (لا يعطل الموقع لو غير مُعد) -->
+    <script type="module" src="./firebase.js"></script>
+    <script type="module" src="./auth-guard.js"></script>
+
+    <!-- App الرئيسي -->
+    <script src="./app.js" defer></script>
+
+    <!-- أدوات إضافية (لو مستخدمة) -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  </body>
+</html>
